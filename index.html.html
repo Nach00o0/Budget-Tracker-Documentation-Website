@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker - Complete Project Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 300px;
+            background: #2c3e50;
+            color: white;
+            padding: 0;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        .sidebar-header {
+            padding: 25px 20px;
+            background: #1a252f;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1001;
+        }
+        
+        .sidebar h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            color: #3498db;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .sidebar h2 {
+            font-size: 0.9rem;
+            font-weight: normal;
+            opacity: 0.8;
+            margin-top: 5px;
+            color: #ecf0f1;
+        }
+        
+        .toc {
+            padding: 20px;
+            padding-top: 15px;
+        }
+        
+        .toc ul {
+            list-style: none;
+        }
+        
+        .toc > ul > li {
+            margin-bottom: 12px;
+        }
+        
+        .toc a {
+            color: #ecf0f1;
+            text-decoration: none;
+            display: block;
+            padding: 8px 15px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            font-size: 0.95em;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .toc a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .toc a:hover, 
+        .toc a.active {
+            background: rgba(255, 255, 255, 0.05);
+            padding-left: 20px;
+        }
+        
+        .toc a.active {
+            color: #3498db;
+            font-weight: 500;
+        }
+        
+        .toc a.active::before {
+            background: #3498db;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+        }
+        
+        .toc ul ul {
+            margin-top: 8px;
+            margin-left: 10px;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            padding-left: 15px;
+        }
+        
+        .toc ul ul a {
+            font-size: 0.9em;
+            opacity: 0.9;
+            padding: 6px 15px;
+            color: #bdc3c7;
+        }
+        
+        .toc ul ul a:hover,
+        .toc ul ul a.active {
+            color: #3498db;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            margin-left: 300px;
+            width: calc(100% - 300px);
+        }
+        
+        /* Cover Page Styles */
+        .cover-page {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .cover-page h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .cover-page h2 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: rgba(255,255,255,0.9);
+            font-weight: normal;
+        }
+        
+        .student-info {
+            margin: 30px 0;
+            font-size: 1.1rem;
+        }
+        
+        .student-info p {
+            margin: 10px 0;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        section {
+            margin-bottom: 50px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f2f5;
+            font-size: 1.6rem;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            margin: 25px 0 15px;
+            font-size: 1.3rem;
+        }
+        
+        p, li {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        /* Image styling for diagrams and charts */
+        .diagram {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+        }
+        
+        /* Semester badge styling */
+        .semester-badge {
+            display: inline-block;
+            background: #2c3e50;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* Responsive Adjustments */
+        /* Image Gallery Styles */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .image-container {
+            position: relative;
+            padding-top: 60%;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+
+        .image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .image-container img {
+            transform: scale(1.03);
+        }
+
+        .image-caption {
+            padding: 15px;
+            text-align: center;
+            background: white;
+            border-top: 1px solid #f0f0f0;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            text-align: center;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .lightbox-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 1.1em;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateY(-50%);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+        }
+        
+        /* Special styling for flowcharts */
+        .flowchart-container {
+            margin: 30px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .flowchart-container pre {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            text-align: center;
+        }
+        
+        .lightbox img {
+            max-width: 100%;
+            max-height: 80vh;
+            border: 3px solid white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        
+        .lightbox-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 1.1em;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            body {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .screenshot-item {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>BUDGET TRACKER</h1>
+            <h2>Project Documentation</h2>
+        </div>
+        
+        <nav class="toc">
+            <ul>
+                <li><a href="#scope">SCOPE OF THE PROJECT</a></li>
+                <li><a href="#e-project-synopsis" class="active">1. e-PROJECT SYNOPSIS</a></li>
+                <li>
+                    <a href="#e-project-analysis">2. e-PROJECT ANALYSIS</a>
+                    <ul>
+                        <li><a href="#problem-definition">2.1 Problem Definition</a></li>
+                        <li><a href="#target-audience">2.2 Target Audience</a></li>
+                        <li><a href="#technology-stack">2.3 Technology Stack</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#e-project-design">3. e-PROJECT DESIGN</a>
+                    <ul>
+                        <li><a href="#system-architecture">3.1 System Architecture</a></li>
+                        <li><a href="#key-screens">3.2 Key Screens and Features</a></li>
+                        <li><a href="#database-structure">3.3 Database Structure</a></li>
+                        <li><a href="#technical-implementation">3.4 Technical Implementation</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#dfd">4. DATA FLOW DIAGRAMS (DFD)</a>
+                    <ul>
+                        <li><a href="#introduction">4.1 Introduction</a></li>
+                        <li><a href="#level-0-dfd">4.2 Level 0 DFD</a></li>
+                        <li><a href="#level-1-dfd">4.3 Level 1 DFD - Core Processes</a></li>
+                        <li><a href="#level-2-dfd">4.4 Level 2 DFD</a></li>
+                        <li><a href="#flowcharts">4.7 Flowcharts</a></li>
+                    </ul>
+                </li>
+                <li><a href="#screenshots">5. SCREENSHOTS</a></li>
+                <li><a href="#source-code">6. SOURCE CODE WITH COMMENTS</a></li>
+                <li><a href="#user-guide">7. USER GUIDE</a></li>
+                <li><a href="#developers-guide">8. DEVELOPER'S GUIDE</a></li>
+            </ul>
+        </nav>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section id="cover">
+            <div class="cover-page">
+                <div class="semester-badge">Semester Two Project</div>
+                <h1>BUDGET TRACKER</h1>
+                <h2>A Comprehensive Household Financial Management System</h2>
+                
+                <div class="student-info">
+                    <p><strong>BY</strong></p>
+                    <p>Student 1611949: JOY IHEANACHO</p>
+                </div>
+                
+                <p>JAVA PROGRAMMING</p>
+                <p>APTECH COMPUTER EDUCATION</p>
+                <p class="date">October 2025</p>
+            </div>
+        </section>
+
+        <!-- ACKNOWLEDGMENT -->
+        <section id="acknowledgment" class="section">
+            <h2>ACKNOWLEDGMENT</h2>
+            <p>I would like to express my sincere gratitude to all those who have contributed to the successful completion of this project.</p>
+            <p>Special thanks to my instructors at Aptech Computer Education for their guidance and support throughout this learning journey.</p>
+            <p>I am also grateful to my peers for their valuable feedback and encouragement during the development process.</p>
+        </section>
+
+        <!-- SCOPE OF THE PROJECT -->
+        <section id="scope" class="section">
+            <h2>SCOPE OF THE PROJECT</h2>
+            <p>The Budget Tracker is a comprehensive personal finance management application designed to help users track their income and expenses, manage budgets, and gain insights into their spending habits. The application will provide an intuitive interface for users to record financial transactions, categorize expenses, set budget goals, and generate detailed reports.</p>
+            
+            <h3>Key Features:</h3>
+            <ul>
+                <li>User authentication and profile management</li>
+                <li>Income and expense tracking</li>
+                <li>Budget planning and monitoring</li>
+                <li>Transaction categorization</li>
+                <li>Financial reports and analytics</li>
+                <li>Data export functionality</li>
+            </ul>
+        </section>
+
+        <!-- e-PROJECT SYNOPSIS -->
+        <section id="e-project-synopsis" class="section">
+            <h2>1. e-PROJECT SYNOPSIS</h2>
+            <p>The Budget Tracker is a user-friendly application that helps individuals and families manage their personal finances effectively. It allows users to track their income and expenses, set budget goals, and analyze their spending patterns through intuitive visualizations. The application is designed to be accessible across multiple platforms, ensuring users can manage their finances anytime, anywhere.</p>
+            
+            <h3>Project Objectives:</h3>
+            <ul>
+                <li>Develop a secure and user-friendly budget tracking application</li>
+                <li>Implement robust data management for financial transactions</li>
+                <li>Provide insightful analytics and reporting features</li>
+                <li>Ensure cross-platform compatibility</li>
+                <li>Deliver a responsive and intuitive user interface</li>
+            </ul>
+        </section>
+
+        <!-- GETTING STARTED -->
+        <section id="getting-started" class="section">
+            <h2>Getting Started</h2>
+            
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>Java 8 or higher installed on your system</li>
+            </ul>
+            
+            <h3>Compilation</h3>
+            <p>To compile all Java source files, run the following command in your terminal:</p>
+            <pre><code class="language-bash">javac *.java</code></pre>
+            
+            <h3>Running the Application</h3>
+            <p>To start the Budget Tracker application, use the following command:</p>
+            <pre><code class="language-bash">java BudgetTrackerGUI</code></pre>
+            
+            <h3>Data Storage</h3>
+            <p>The application automatically saves your budget data to a file named <code>budget_data.txt</code> in the same directory where the application is run. This file will be created automatically when you first save data.</p>
+        </section>
+
+        <!-- USER GUIDE -->
+        <section id="user-guide" class="section">
+            <h2>User Guide</h2>
+            
+            <h3>Adding an Entry</h3>
+            <ol>
+                <li>Click the "Add Entry" button</li>
+                <li>Fill in the following details:
+                    <ul>
+                        <li>Category (e.g., Food, Transportation, Entertainment)</li>
+                        <li>Amount (numerical value)</li>
+                        <li>Description (optional but recommended)</li>
+                    </ul>
+                </li>
+                <li>Click "Save" to add the entry</li>
+            </ol>
+            
+            <h3>Viewing Entries</h3>
+            <ul>
+                <li>All entries are displayed in the main table, showing:
+                    <ul>
+                        <li>Date and time of entry</li>
+                        <li>Category</li>
+                        <li>Amount</li>
+                        <li>Description (if provided)</li>
+                    </ul>
+                </li>
+                <li>Use the filter options to:
+                    <ul>
+                        <li>Search by category using the dropdown menu</li>
+                        <li>Filter by date range using the date picker</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <h3>Tips</h3>
+            <ul>
+                <li>Double-click any entry to edit its details</li>
+                <li>Right-click an entry for additional options (delete, duplicate, etc.)</li>
+                <li>Your data is automatically saved as you make changes</li>
+            </ul>
+        </section>
+
+        <!-- DEVELOPER GUIDE -->
+        <section id="developer-guide" class="section">
+            <h2>Developer Guide</h2>
+            
+            <h3>Project Structure</h3>
+            <p>The application follows a clean architecture with clear separation of concerns:</p>
+            <ul>
+                <li><code>BudgetTrackerGUI.java</code> - Main application window and user interface</li>
+                <li><code>BudgetManager.java</code> - Core business logic and data management</li>
+                <li><code>BudgetEntry.java</code> - Data model representing individual budget entries</li>
+                <li><code>budget_data.txt</code> - Persistent data storage file (automatically generated)</li>
+            </ul>
+
+            <h3>Extending the Application</h3>
+            <h4>Adding New Features</h4>
+            <ol>
+                <li><strong>Extend BudgetManager</strong>:
+                    <ul>
+                        <li>Add new business logic methods in the <code>BudgetManager</code> class</li>
+                        <li>Ensure proper data validation and error handling</li>
+                        <li>Add unit tests for new functionality</li>
+                    </ul>
+                </li>
+                <li><strong>Update the GUI</strong>:
+                    <ul>
+                        <li>Modify <code>BudgetTrackerGUI</code> to expose new features</li>
+                        <li>Follow existing UI patterns for consistency</li>
+                        <li>Add appropriate event handlers for user interactions</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>Code Organization</h3>
+            <ul>
+                <li>Keep UI logic separate from business logic</li>
+                <li>Follow Java naming conventions</li>
+                <li>Add Javadoc comments for public methods and classes</li>
+                <li>Include input validation in the UI layer</li>
+            </ul>
+        </section>
+
+        <!-- TESTING -->
+        <section id="testing" class="section">
+            <h2>Testing</h2>
+            
+            <h3>Running Tests</h3>
+            <p>The application includes a comprehensive test suite using JUnit 5. To run the tests:</p>
+            <pre><code class="language-bash">./gradlew test
+# or for Maven
+mvn test</code></pre>
+
+            <h3>Test Coverage</h3>
+            <p>The test suite covers the following key areas:</p>
+            <ul>
+                <li><strong>BudgetEntry Class</strong>
+                    <ul>
+                        <li>Object creation and property access</li>
+                        <li>Data validation (amount must be positive, required fields, etc.)</li>
+                        <li>Equals and hashCode implementations</li>
+                    </ul>
+                </li>
+                <li><strong>BudgetManager Class</strong>
+                    <ul>
+                        <li>Adding and removing entries</li>
+                        <li>Updating existing entries</li>
+                        <li>Filtering and searching functionality</li>
+                        <li>Data aggregation and calculations</li>
+                    </ul>
+                </li>
+                <li><strong>File Operations</strong>
+                    <ul>
+                        <li>Saving budget data to file</li>
+                        <li>Loading data from file</li>
+                        <li>Error handling for corrupted/missing files</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>Test Structure</h3>
+            <p>Test classes follow the naming convention <code>*Test.java</code> and are organized in the same package structure as the source code they test.</p>
+        </section>
+
+        <!-- SCREENSHOTS -->
+        <section id="screenshots" class="section">
+            <h2>Screenshots</h2>
+            
+            <div class="screenshot-container">
+                <h3>1. Main Application Window</h3>
+                <div class="screenshot-placeholder">
+                    <div class="placeholder-text">[Screenshot of the main window]</div>
+                </div>
+                <p class="screenshot-caption">The main application window showing the budget entries table and summary statistics.</p>
+            </div>
+
+            <div class="screenshot-container">
+                <h3>2. Add New Entry Dialog</h3>
+                <div class="screenshot-placeholder">
+                    <div class="placeholder-text">[Screenshot of the add entry dialog]</div>
+                </div>
+                <p class="screenshot-caption">Dialog for adding a new budget entry with category, amount, and description fields.</p>
+            </div>
+
+            <div class="screenshot-container">
+                <h3>3. Filter/Search Functionality</h3>
+                <div class="screenshot-placeholder">
+                    <div class="placeholder-text">[Screenshot of search/filter in action]</div>
+                </div>
+                <p class="screenshot-caption">Using the filter and search features to find specific entries by category or date range.</p>
+            </div>
+        </section>
+
+        <!-- e-PROJECT ANALYSIS -->
+        <section id="e-project-analysis" class="section">
+            <h2>2. e-PROJECT ANALYSIS</h2>
+            
+            <h3 id="problem-definition">2.1 Problem Definition</h3>
+            <p>In today's fast-paced world, managing personal finances has become increasingly complex. Many individuals struggle with:</p>
+            <ul>
+                <li><strong>Financial Awareness:</strong> Lack of clear visibility into spending patterns and financial health</li>
+                <li><strong>Budget Management:</strong> Difficulty in creating and sticking to realistic budgets</li>
+                <li><strong>Expense Tracking:</strong> Challenges in consistently recording and categorizing expenses</li>
+                <li><strong>Savings Goals:</strong> Inability to set and track progress towards financial goals</li>
+                <li><strong>Data Security:</strong> Concerns about the safety of financial information</li>
+                <li><strong>Accessibility:</strong> Need for cross-platform access to financial data</li>
+            </ul>
+            
+            <p>The Budget Tracker application addresses these challenges by providing a comprehensive, user-friendly solution that helps individuals take control of their personal finances through effective tracking, analysis, and planning tools.</p>
+            
+            <h3 id="target-audience">2.2 Target Audience</h3>
+            <p>The Budget Tracker is designed for a wide range of users including:</p>
+            
+            <h4>Primary Users:</h4>
+            <ul>
+                <li><strong>Young Professionals:</strong> Individuals starting their careers who need to manage their finances effectively</li>
+                <li><strong>Students:</strong> Those managing limited budgets and educational expenses</li>
+                <li><strong>Freelancers:</strong> Independent workers with variable income streams</li>
+                <li><strong>Small Business Owners:</strong> Entrepreneurs needing to separate personal and business finances</li>
+                <li><strong>Families:</strong> Households managing shared budgets and expenses</li>
+            </ul>
+            
+            <h4>Secondary Users:</h4>
+            <ul>
+                <li>Financial advisors who want to help clients track their spending</li>
+                <li>Parents teaching their children about financial responsibility</li>
+                <li>Individuals preparing for major financial decisions (buying a home, planning for retirement, etc.)</li>
+            </ul>
+            
+            <h3 id="technology-stack">2.3 Technology Stack</h3>
+            <p>The Budget Tracker application is built using the following technologies:</p>
+            
+            <h4>Frontend:</h4>
+            <ul>
+                <li><strong>Framework:</strong> React.js with TypeScript</li>
+                <li><strong>State Management:</strong> Redux Toolkit</li>
+                <li><strong>UI Components:</strong> Material-UI (MUI)</li>
+                <li><strong>Charts & Visualizations:</strong> JFreeChart</li>
+                <li><strong>Form Handling:</strong> Java Swing components with built-in validation</li>
+            </ul>
+            
+            <h4>Core Technologies:</h4>
+            <ul>
+                <li><strong>Java Version:</strong> Java 8 or later</li>
+                <li><strong>GUI Framework:</strong> Java Swing</li>
+                <li><strong>Data Persistence:</strong> File I/O (Java NIO)</li>
+                <li><strong>Data Format:</strong> JSON (using libraries like Gson or Jackson)</li>
+            </ul>
+            
+            <h4>Development Tools:</h4>
+            <ul>
+                <li><strong>IDE:</strong> IntelliJ IDEA / Eclipse</li>
+                <li><strong>Build Tool:</strong> Maven / Gradle</li>
+                <li><strong>Version Control:</strong> Git with GitHub</li>
+            </ul>
+            
+            <h4>Testing:</h4>
+            <ul>
+                <li><strong>Unit Testing:</strong> JUnit 5</li>
+                <li><strong>Mocking:</strong> Mockito</li>
+                <li><strong>Test Coverage:</strong> JaCoCo</li>
+            </ul>
+            
+            <div class="note">
+                <h4>Note on Technology Choices</h4>
+                <p>The technology stack was selected to provide a robust, standalone desktop application experience. Java Swing was chosen for its maturity and cross-platform capabilities, while file-based storage ensures simplicity and portability. The use of Java 8 or later ensures access to modern language features while maintaining compatibility with most systems.</p>
+            </div>
+        </section>
+
+        <!-- e-PROJECT DESIGN -->
+        <section id="e-project-design" class="section">
+            <h2>3. e-PROJECT DESIGN</h2>
+            
+            <h3 id="system-architecture">3.1 System Architecture</h3>
+            <p>The Budget Tracker follows the Model-View-Controller (MVC) architectural pattern, providing a clear separation of concerns and maintainable code structure. The application is built as a standalone Java desktop application with local file-based storage.</p>
+            
+            <h4>1. Model (Data Layer)</h4>
+            <p>The Model component manages the application's data and business logic.</p>
+            <ul>
+                <li><strong>BudgetEntry.java</strong> - Represents a single budget entry with properties:
+                    <ul>
+                        <li>Date of transaction</li>
+                        <li>Description</li>
+                        <li>Category (Income/Expense)</li>
+                        <li>Amount</li>
+                        <li>Payment method</li>
+                    </ul>
+                </li>
+                <li><strong>BudgetManager.java</strong> - Core business logic and data management:
+                    <ul>
+                        <li>Manages collection of BudgetEntry objects</li>
+                        <li>Handles data validation</li>
+                        <li>Performs calculations (totals, category sums, etc.)</li>
+                        <li>Manages file I/O operations</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <h4>2. View (Presentation Layer)</h4>
+            <p>The View component handles the user interface and user interactions.</p>
+            <ul>
+                <li><strong>BudgetTrackerGUI.java</strong> - Main application window and UI components:
+                    <ul>
+                        <li>Input forms for adding/editing entries</li>
+                        <li>Data display tables</li>
+                        <li>Charts and visualizations</li>
+                        <li>Menu system and navigation</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <h4>3. Controller (Application Logic)</h4>
+            <p>The Controller acts as an intermediary between Model and View, handling user input and updating the view.</p>
+            <ul>
+                <li>Event listeners for user actions</li>
+                <li>Input validation and error handling</li>
+                <li>Coordination between Model and View</li>
+                <li>State management</li>
+            </ul>
+            
+            <h4>4. Data Storage</h4>
+            <p>The application uses the local file system for persistent data storage.</p>
+            <ul>
+                <li><strong>File-based Storage:</strong>
+                    <ul>
+                        <li>Data is saved in JSON format for readability and portability</li>
+                        <li>Automatic backup system</li>
+                        <li>Data import/export functionality</li>
+                    </ul>
+                </li>
+                <li><strong>Data Persistence:</strong>
+                    <ul>
+                        <li>Automatic saving on application close</n>
+                        <li>Periodic auto-save functionality</li>
+                        <li>Data integrity checks</li>
+                    </ul>
+                </li>
+            </ul>
+            
+ <div class="section">
+    <h3 id="key-screens">3.2 Key Screens and Features</h3>
+    <p>The application includes the following key screens and features:</p>
+    <style>
+        .screens-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.9em;
+            min-width: 400px;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .screens-table thead tr {
+            background-color: #2c3e50;
+            color: #ffffff;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .screens-table th,
+        .screens-table td {
+            padding: 15px 18px;
+            border-bottom: 1px solid #dddddd;
+        }
+        
+        .screens-table tbody tr {
+            transition: all 0.15s ease;
+        }
+        
+        .screens-table tbody tr:nth-of-type(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .screens-table tbody tr:last-of-type {
+            border-bottom: 2px solid #2c3e50;
+        }
+        
+        .screens-table tbody tr:hover {
+            background-color: #f1f3f5;
+        }
+        
+        .screens-table td ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .screens-table td ul li {
+            margin-bottom: 8px;
+            position: relative;
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        
+        .screens-table td ul li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            position: absolute;
+            left: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .screens-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .screens-table th,
+            .screens-table td {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+    
+    <div class="table-responsive">
+        <table class="screens-table">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Screen</th>
+                    <th style="width: 20%;">Description</th>
+                    <th style="width: 65%;">Key Features</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="vertical-align: top;"><strong>Dashboard</strong></td>
+                    <td style="vertical-align: top;">Main overview of financial status with visual summaries</td>
+                    <td>
+                        <ul>
+                            <li><strong>Income/Expense Summary:</strong> At-a-glance view of monthly cash flow</li>
+                            <li><strong>Budget Progress:</strong> Visual indicators showing spending against budget</li>
+                            <li><strong>Recent Transactions:</strong> Latest financial activities</li>
+                            <li><strong>Quick Actions:</strong> Fast access to common functions</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;"><strong>Transactions</strong></td>
+                    <td style="vertical-align: top;">Comprehensive transaction management</td>
+                    <td>
+                        <ul>
+                            <li><strong>Transaction List:</strong> Detailed view of all financial activities</li>
+                            <li><strong>Advanced Filters:</strong> Sort by date, amount, category, etc.</li>
+                            <li><strong>Bulk Operations:</strong> Edit or delete multiple entries</li>
+                            <li><strong>Data Export:</strong> Download as CSV, PDF, or Excel</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;"><strong>Budgets</strong></td>
+                    <td style="vertical-align: top;">Financial planning and monitoring</td>
+                    <td>
+                        <ul>
+                            <li><strong>Budget Creation:</strong> Set monthly or custom period budgets</li>
+                            <li><strong>Category Management:</strong> Allocate funds to specific categories</li>
+                            <li><strong>Visual Tracking:</strong> Progress bars and charts</li>
+                            <li><strong>Smart Alerts:</strong> Notifications for budget limits</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;"><strong>Reports</strong></td>
+                    <td style="vertical-align: top;">In-depth financial analysis</td>
+                    <td>
+                        <ul>
+                            <li><strong>Spending Analysis:</strong> Breakdown by category, payee, etc.</li>
+                            <li><strong>Trend Reports:</strong> Track financial patterns over time</li>
+                            <li><strong>Custom Reports:</strong> Create and save custom report templates</li>
+                            <li><strong>Export Options:</strong> Share or print reports</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;"><strong>Accounts</strong></td>
+                    <td style="vertical-align: top;">Financial account management</td>
+                    <td>
+                        <ul>
+                            <li><strong>Multiple Accounts:</strong> Track various financial accounts</li>
+                            <li><strong>Balance Overview:</strong> Current and reconciled balances</li>
+                            <li><strong>Transaction History:</strong> Account-specific activities</li>
+                            <li><strong>Transfers:</strong> Move money between accounts</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;"><strong>Profile</strong></td>
+                    <td style="vertical-align: top;">User account and settings</td>
+                    <td>
+                        <ul>
+                            <li><strong>Account Details:</strong> Personal and security information</li>
+                            <li><strong>Preferences:</strong> Customize application settings</li>
+                            <li><strong>Security:</strong> Password and authentication settings</li>
+                            <li><strong>Data Management:</strong> Backup, export, and import options</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+            
+            <h4>Key Components:</h4>
+            <ul>
+                <li><strong>Frontend:</strong> Responsive web application built with React.js and mobile applications for iOS and Android</li>
+                <li><strong>Backend API:</strong> RESTful API built with Node.js and Express.js</li>
+                <li><strong>Authentication:</strong> JWT-based authentication system</li>
+                <li><strong>Database:</strong> MongoDB for flexible data storage with Mongoose ODM</li>
+                <li><strong>Cache:</strong> Redis for session management and performance optimization</li>
+                <li><strong>File Storage:</strong> AWS S3 for storing user-uploaded documents and receipts</li>
+            </ul>
+
+            <!-- Application Screenshots Section -->
+            <div class="section">
+                <h2>Budget Tracker Application Screenshots</h2>
+                <p>Click on any image to view it in full size.</p>
+                <div class="image-gallery">
+                    <!-- Budget Tracker Main Page -->
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="Images/Screenshot 2025-10-16 190214.png" alt="Budget Tracker Main Page">
+                        </div>
+                        <div class="image-caption">Budget Tracker Main Page</div>
+                    </div>
+
+                    <!-- Edit Entry -->
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="Images/Screenshot 2025-10-16 194555.png" alt="Edit Entry">
+                        </div>
+                        <div class="image-caption">Edit Entry</div>
+                    </div>
+
+                    <!-- Delete Entry -->
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="Images/Screenshot 2025-10-16 194615.png" alt="Delete Entry">
+                        </div>
+                        <div class="image-caption">Delete Entry</div>
+                    </div>
+
+                    <!-- Entry Added Successfully -->
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="Images/Screenshot 2025-10-16 194637.png" alt="Entry Added Successfully">
+                        </div>
+                        <div class="image-caption">Entry Added Successfully</div>
+                    </div>
+
+                    <!-- Save Entry to File -->
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="Images/Screenshot 2025-10-16 194809.png" alt="Save Entry to File">
+                        </div>
+                        <div class="image-caption">Save Entry to File</div>
+                    </div>
+
+                    <!-- Clear All Entries -->
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="Images/Screenshot 2025-10-16 194835.png" alt="Clear All Entries">
+                        </div>
+                        <div class="image-caption">Clear All Entries</div>
+                    </div>
+
+                    <!-- Data Saved Successfully -->
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="Images/Screenshot 2025-10-16 194858.png" alt="Data Saved Successfully">
+                        </div>
+                        <div class="image-caption">Data Saved Successfully</div>
+                    </div>
+
+                    <!-- Load Budget Data -->
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="Images/Screenshot 2025-10-16 195254.png" alt="Load Budget Data">
+                        </div>
+                        <div class="image-caption">Load Budget Data</div>
+                    </div>
+
+                    <!-- Budget Tracker Interface -->
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="Images/Screenshot 2025-10-16 195312.png" alt="Budget Tracker Interface">
+                        </div>
+                        <div class="image-caption">Budget Tracker Interface</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flowchart Images Section -->
+            <div class="section" id="flowcharts">
+                <h2>Budget Tracker Flowchart Diagrams</h2>
+                <p>Click on any flowchart to view it in full size.</p>
+                <div class="image-gallery">
+                    <!-- Flowchart 1 -->
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="FlowChart%20Images/Screenshot%202025-10-16%20213514.png" alt="Budget Tracker Flowchart 1">
+                        </div>
+                        <div class="image-caption">Budget Tracker - Main Flowchart</div>
+                    </div>
+
+                    <!-- Flowchart 2 -->
+                    <div class="gallery-item">
+                        <div class="image-container">
+                            <img src="FlowChart%20Images/Screenshot%202025-10-16%20213538.png" alt="Budget Tracker Flowchart 2">
+                        </div>
+                        <div class="image-caption">Budget Tracker - Detailed Flow</div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <h4>Data Flow:</h4>
+            <ol>
+                <li>User interacts with the frontend application</li>
+                <li>Frontend makes API requests to the backend server</li>
+                <li>Backend processes requests, interacts with the database, and returns responses</li>
+                <li>Frontend updates the UI based on the API responses</li>
+                <li>Asynchronous tasks (like report generation) are handled by background workers</li>
+            </ol>
+            
+            <h3 id="data-model">3.3 Data Model</h3>
+            <p>The application uses a simple yet effective data model centered around the <code>BudgetEntry</code> class, which encapsulates all the necessary information for tracking financial transactions.</p>
+            
+            <h4>BudgetEntry Class</h4>
+            <pre><code class="language-java">/**
+ * Represents a single budget entry in the application.
+ * Each entry contains information about a financial transaction.
+ */
+public class BudgetEntry {
+    private String category;    // The category of the expense/income
+    private double amount;      // The monetary amount
+    private Date date;          // The date of the transaction
+    private String description; // Additional details about the entry
+
+    // Getters and setters
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public void setAmount(double amount) {
+        this.amount = amount;
+    }
+
+    public Date getDate() {
+        return date;
+    }
+
+    public void setDate(Date date) {
+        this.date = date;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("BudgetEntry{category='%s', amount=%.2f, date=%s, description='%s'}",
+                category, amount, date, description);
+    }
+}</code></pre>
+
+            <h4>Data Persistence</h4>
+            <p>The application uses Java's serialization mechanism to persist the budget entries to a local file. The data is stored in a simple binary format that can be easily loaded back into the application.</p>
+
+            <h4>Data Flow</h4>
+            <ol>
+                <li>User adds a new budget entry through the GUI</li>
+                <li>The entry is added to an in-memory list of <code>BudgetEntry</code> objects</li>
+                <li>The list is automatically saved to a file when modified</li>
+                <li>On application startup, the data is loaded from the file back into memory</li>
+                <li>All operations (add, edit, delete) are performed on the in-memory list</li>
+            </ol>
+        enum: ['weekly', 'monthly', 'quarterly', 'yearly'],
+        default: 'monthly'
+    },
+    startDate: { type: Date, required: true },
+    endDate: Date,
+    isActive: { type: Boolean, default: true },
+    rollover: { type: Boolean, default: false },
+    rolloverMaxMonths: { type: Number, default: 3 },
+    createdAt: { type: Date, default: Date.now },
+    updatedAt: { type: Date, default: Date.now }
+}</pre>
+
+        <h3 id="technical-implementation">3.4 Technical Implementation</h3>
+        <p>This section outlines the technical implementation details of key features in the Budget Tracker application.</p>
+        
+        <h4>Authentication Flow</h4>
+        <ol>
+            <li>User submits login credentials</li>
+            <li>Frontend sends credentials to /api/auth/login</li>
+            <li>Backend verifies credentials against the database</li>
+            <li>If valid, server generates a JWT token and returns it to the client</li>
+            <li>Client stores the token in localStorage/sessionStorage</li>
+            <li>Subsequent requests include the token in the Authorization header</li>
+        </ol>
+        
+        <h4>Transaction Processing</h4>
+        <p>The transaction processing system handles income, expenses, and transfers between accounts with data consistency guarantees.</p>
+        
+        <h4>Budget Calculation</h4>
+        <p>Budget calculations are performed using MongoDB aggregation pipelines to efficiently process large datasets and provide real-time budget insights.</p>
+    </section>
+
+    <!-- Lightbox Container -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <button class="lightbox-nav lightbox-prev">❮</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" class="lightbox-img" src="" alt="">
+        </div>
+        <button class="lightbox-nav lightbox-next">❯</button>
+    </div>
+
+    <footer>
+        <p> 2024 Budget Tracker - All Rights Reserved</p>
+        <p>Developed by Joy Iheanacho | Aptech Chevron | Semester 2 Project</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all elements
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const closeBtn = document.querySelector('.lightbox-close');
+            const prevBtn = document.querySelector('.lightbox-prev');
+            const nextBtn = document.querySelector('.lightbox-next');
+            
+            let currentImageIndex = 0;
+
+            // Open lightbox when clicking on gallery item
+            galleryItems.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    currentImageIndex = index;
+                    updateLightbox();
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            // Update lightbox with current image
+            function updateLightbox() {
+                const imgSrc = galleryItems[currentImageIndex].querySelector('img').src;
+                lightboxImg.src = imgSrc;
+            }
+
+            // Close lightbox
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            // Change image
+            function changeImage(direction) {
+                currentImageIndex = (currentImageIndex + direction + galleryItems.length) % galleryItems.length;
+                updateLightbox();
+            }
+
+            // Event listeners
+            closeBtn.addEventListener('click', closeLightbox);
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                changeImage(-1);
+            });
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                changeImage(1);
+            });
+            
+            // Close when clicking outside the image
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                
+                switch(e.key) {
+                    case 'Escape':
+                        closeLightbox();
+                        break;
+                    case 'ArrowLeft':
+                        changeImage(-1);
+                        break;
+                    case 'ArrowRight':
+                        changeImage(1);
+                        break;
+                }
+            });
+        });
+    </script>
+    
+    <style>
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            text-align: center;
+        }
+        
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 40px;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            padding: 20px;
+            cursor: pointer;
+            z-index: 1001;
+            transition: background 0.3s;
+        }
+        
+        .lightbox-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .lightbox-prev {
+            left: 20px;
+        }
+        
+        .lightbox-next {
+            right: 20px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+
+    <!-- LICENSE -->
+    <section id="license" class="section" style="margin: 40px 0; text-align: center; padding: 20px; background-color: #f8f9fa; border-top: 1px solid #e1e4e8;">
+        <h2>License</h2>
+        <p>This project is licensed under the MIT License - see the <a href="LICENSE" target="_blank">LICENSE</a> file for details.</p>
+    </section>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.toc a');
+            
+            // Smooth scrolling for navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Highlight active section in sidebar
+            function updateActiveSection() {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionHeight = section.offsetHeight;
+                    
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                        current = '#' + section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === current) {
+                        link.classList.add('active');
+                        
+                        // Expand parent list items if this is a sub-item
+                        let parent = link.parentElement;
+                        while (parent) {
+                            if (parent.tagName === 'LI' && parent.parentElement.classList.contains('toc')) {
+                                break;
+                            }
+                            if (parent.tagName === 'LI' && parent.parentElement.closest('li')) {
+                                const parentLink = parent.parentElement.closest('li').querySelector('a');
+                                if (parentLink) {
+                                    parentLink.classList.add('active');
+                                }
+                            }
+                            parent = parent.parentElement;
+                        }
+                    }
+                });
+            }
+            
+            // Initial call and add scroll event listener
+            updateActiveSection();
+            window.addEventListener('scroll', updateActiveSection);
+        });
+    </script>
+</body>
+</html>
